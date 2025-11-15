@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>Apology Quiz - 11 Questions</title>
+  <style>
+    body {
+      background-color: #28a745;
+      font-family: Arial, sans-serif;
+      color: #000;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    #quizArea {
+      background-color: #007BFF;
+      border-radius: 25px;
+      padding: 60px 80px;
+      font-size: 30px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: white;
+      color: #007BFF;
+      border: 2px solid #007BFF;
+      border-radius: 30px;
+      padding: 25px 60px;
+      font-size: 24px;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      margin: 25px 15px 0 15px;
+      transition: background-color 0.3s, color 0.3s;
+      outline: none;
+      min-width: 200px;
+    }
+    button:hover {
+      background-color: #e6f0ff;
+      color: #004aad;
+    }
+    #apologyNoteDisplay {
+      background-color: #007BFF;
+      border-radius: 25px;
+      padding: 50px 60px;
+      font-size: 28px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+      margin-top: 40px;
+      text-align: center;
+      color: white;
+      display: none;
+      box-sizing: border-box;
+    }
+    form#sendForm {
+      margin-top: 35px;
+      display: none;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+    form#sendForm button {
+      padding: 25px 70px;
+      font-size: 26px;
+      background-color: #0056b3;
+      border-radius: 35px;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+      transition: background-color 0.3s;
+      color: white;
+      border: none;
+      cursor: pointer;
+      min-width: 230px;
+    }
+    form#sendForm button:hover {
+      background-color: #003d80;
+    }
+    #imageUploadContainer {
+      margin-top: 30px;
+      max-width: 700px;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-sizing: border-box;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      color: #333;
+    }
+    #imagePreview {
+      margin-top: 15px;
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      display: none;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="quizArea"></div>
+
+  <div id="apologyNoteDisplay"></div>
+
+  <form id="sendForm" action="https://formsubmit.co/akshivbagga1@gmail.com" method="POST" >
+    <input type="hidden" name="_subject" value="Quiz Answers From Apology Quiz">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" id="answersField" name="Answers" value="">
+    <button type="submit" id="submitBtn">NEXT</button>
+  </form>
+
+  <div id="imageUploadContainer">
+    <label for="imageUploadInput"><strong>Upload a photo from your gallery:</strong></label><br/>
+    <input type="file" id="imageUploadInput" accept="image/*" />
+    <img id="imagePreview" alt="Image Preview" />
+  </div>
+
+  <script>
+    const questions = [
+      {"question":"One more chance? (can't let you go😭)","options":["Yes(I was messing with you)","Akshiv you are stupid"]},
+      {"question":"Pretty Please(gussa chod de ab🙏🏻)","options":["Do more effort","Not yet"]},
+      {"question":"Have I made you feel only sad once but also made you feel seen, feminine, beautiful many times? (bas thoda emotional hu yrr i can be a little childish too)","options":["Yes(let's make new memories)","😒(you can't be childish)"]},
+      {"question":"Am I that bad to forgive? (only messed up in anger maaf kar de dosti mai itna toh chalta hai)","options":["No(just you realized late and you can make it better)","Who knows?"]},
+      {"question":"Do you secretly want to forgive me but just like seeing me panic a little??","options":["Yes let's stop fighting","I am enjoying it"]},
+      {"question":"WHAT YOU LIKE IN ME?? 🫣","options":["ME","Yourself in my eyes"]},
+      {"question":"If you were me would you still be mad??","options":["A little but will forgive"," probably"]},
+      {"question":"If being emotional was a crime then ik i am guilty and you can be the judge of it","options":["Not guilty","Let the prosecution continue"]},
+      {"question":"If you ever feel ready, is there a way you’d like to see us work through this as a team?","options":["Yes","Of course"]},
+      {"question":"Will my EFFORTS be worthless??(i even learned coding for you😣)","options":["Yes","No"]},
+      {"question":"Why do you think i am going this far","options":["I care for my friends","You are special to me"]}
+    ];
+
+    const apologyNote = "I spoke in anger,hurt you deep. now your silence is the pain i keep. your missing texts feels like a tear,Your fading steps is my biggest fear. So dont walk out, dont fade from me, Forgive my flaws,let us still be. It hurts to see you drifting through,Because this friendship still chooses you";
+
+    let currentQuestionIndex = 0;
+    let answers = [];
+
+    const quizArea = document.getElementById('quizArea');
+    const apologyDiv = document.getElementById('apologyNoteDisplay');
+    const answersField = document.getElementById('answersField');
+    const sendForm = document.getElementById('sendForm');
+
+    function showQuestion() {
+      if (currentQuestionIndex >= questions.length) {
+        showApology();
+        return;
+      }
+      const q = questions[currentQuestionIndex];
+      quizArea.innerHTML = `
+        <h3>${q.question}</h3>
+        <button onclick="optionClicked(0)">${q.options[0]}</button>
+        <button onclick="optionClicked(1)">${q.options[1]}</button>
+      `;
+      apologyDiv.style.display = 'none';
+      quizArea.style.display = 'block';
+      sendForm.style.display = 'none';
+    }
+
+    window.optionClicked = function(optionIndex) {
+      answers[currentQuestionIndex] = questions[currentQuestionIndex].options[optionIndex];
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        showApology();
+      }
+    }
+
+    function showApology() {
+      quizArea.style.display = 'none';
+      apologyDiv.textContent = apologyNote;
+      apologyDiv.style.display = 'block';
+
+      let summary = 'Quiz Answers:\n\n';
+      for (let i = 0; i < answers.length; i++) {
+        summary += `${i+1}. ${questions[i].question}\nAnswer: ${answers[i]}\n\n`;
+      }
+      answersField.value = summary;
+      sendForm.style.display = 'block';
+    }
+
+    // Image upload and preview
+    const imageInput = document.getElementById('imageUploadInput');
+    const imagePreview = document.getElementById('imagePreview');
+    imageInput.addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (!file) {
+        imagePreview.style.display = 'none';
+        imagePreview.src = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        imagePreview.src = e.target.result;
+        imagePreview.style.display = 'block';
+      }
+      reader.readAsDataURL(file);
+    });
+
+    window.onload = showQuestion;
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
